@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💖</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#fff1f5,#ffe4ec);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#4b2c36;
+  overflow:hidden;
+}
+
+/* Pages */
+.page{
+  display:none;
+  text-align:center;
+  padding:30px 20px;
+  width:100%;
+  max-width:420px;
+  animation:fade .8s ease;
+}
+.page.active{display:block;}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+h1{font-size:30px;margin-bottom:15px}
+h2{font-size:24px;margin-bottom:15px}
+
+button{
+  background:#ff5c8a;
+  color:white;
+  border:none;
+  padding:14px 26px;
+  border-radius:30px;
+  font-size:16px;
+  margin:10px;
+  cursor:pointer;
+  box-shadow:0 8px 18px rgba(255,92,138,.3);
+}
+
+.no-btn{
+  background:#ffd6e1;
+  color:#4b2c36;
+  position:relative;
+}
+
+/* GIFs */
+.cute-gifs img{
+  width:150px;
+  border-radius:18px;
+  margin:8px;
+}
+
+/* Gifts */
+.gifts{
+  display:flex;
+  gap:20px;
+  justify-content:center;
+  margin-top:30px;
+}
+
+.gift{
+  width:90px;
+  height:90px;
+  background:#ffc1d6;
+  border-radius:18px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:40px;
+  cursor:pointer;
+}
+
+/* Shake animation */
+.shake{
+  animation:shake .4s;
+}
+@keyframes shake{
+  0%{transform:rotate(0)}
+  25%{transform:rotate(6deg)}
+  50%{transform:rotate(-6deg)}
+  75%{transform:rotate(6deg)}
+  100%{transform:rotate(0)}
+}
+
+.message{
+  margin-top:25px;
+  font-size:18px;
+  color:#d63384;
+}
+
+/* Confetti */
+.confetti{
+  position:fixed;
+  width:10px;
+  height:10px;
+  background:#ff5c8a;
+  border-radius:50%;
+  top:-10px;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh)}
+}
+
+/* Shayari */
+.shayari{
+  font-size:18px;
+  line-height:1.6;
+  white-space:pre-line;
+  margin-top:30px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+  <h1>AMMUUU BABYY 💘</h1>
+  <h2>Will you be my Valentine?</h2>
+
+  <button onclick="yes()">YES 💖</button>
+  <button class="no-btn" onmouseover="moveNo()">No 🙈</button>
+</div>
+
+<!-- PAGE 2 : CUTE GIFS -->
+<div class="page" id="p2">
+  <h1>YAY! YOU SAID YES 🥹💕</h1>
+
+  <div class="cute-gifs">
+    <img src="https://media.giphy.com/media/uw0KpagtwEJtC/giphy.gif">
+    <img src="https://media.giphy.com/media/l4FGuhL4U2WyjdkaY/giphy.gif">
+    <img src="https://media.giphy.com/media/3oriO6qJiXajN0TyDu/giphy.gif">
+  </div>
+
+  <button onclick="go(3)">Open Gifts 🎁</button>
+</div>
+
+<!-- PAGE 3 : GIFTS -->
+<div class="page" id="p3">
+  <h1>For You 💝</h1>
+
+  <div class="gifts">
+    <div class="gift" onclick="openGift(this,'I love youu Sahib 💖')">🎁</div>
+    <div class="gift" onclick="openGift(this,'Ammuuu baby 🫶')">🎁</div>
+    <div class="gift" onclick="openGift(this,'Chona papa 🧸')">🎁</div>
+  </div>
+
+  <div class="message" id="msg"></div>
+
+  <button onclick="go(4)">Next 💫</button>
+</div>
+
+<!-- PAGE 4 : SHAYARI -->
+<div class="page" id="p4">
+  <h1>For You 🤍</h1>
+  <div class="shayari">
+Teri mohabbat mein jalna bhi hai  
+Aur tujhse bachke hi chalna bhi hai  
+Kuch rang apna badalna bhi hai  
+Maine dhalna tere rang mein hai sada 💕
+  </div>
+</div>
+
+<script>
+function go(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p'+n).classList.add('active');
+}
+
+function yes(){
+  popper();
+  go(2);
+}
+
+function moveNo(){
+  const b=document.querySelector('.no-btn');
+  b.style.left=Math.random()*120-60+'px';
+  b.style.top=Math.random()*120-60+'px';
+}
+
+function openGift(el,text){
+  el.classList.add('shake');
+  popper();
+  document.getElementById('msg').innerText=text;
+  setTimeout(()=>el.classList.remove('shake'),400);
+}
+
+function popper(){
+  for(let i=0;i<35;i++){
+    const c=document.createElement('div');
+    c.className='confetti';
+    c.style.left=Math.random()*100+'vw';
+    c.style.animationDuration=2+Math.random()*2+'s';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4000);
+  }
+}
+</script>
+
+</body>
+</html>
